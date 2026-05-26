@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OVOCEM | Contacto</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:
+radial-gradient(circle at top left,#22c55e20,transparent 25%),
+radial-gradient(circle at bottom right,#22c55e15,transparent 25%),
+#080808;
+
+color:white;
+overflow-x:hidden;
+
+}
+
+.glass{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.35);
+
+}
+
+.gradient{
+
+background:linear-gradient(
+90deg,
+#ffffff,
+#4ade80
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.card{
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+border-color:#22c55e55;
+
+}
+
+.fade{
+
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+
+}
+
+.fade.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:18px;
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:16px;
+
+color:white;
+
+outline:none;
+
+}
+
+input:focus,
+textarea:focus{
+
+border-color:#22c55e;
+
+}
+
+.btn{
+
+background:#22c55e;
+
+color:black;
+
+font-weight:700;
+
+padding:16px 30px;
+
+border-radius:18px;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 30px rgba(34,197,94,.4);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="fixed top-0 left-0 w-full z-50">
+
+<div class="max-w-7xl mx-auto p-5">
+
+<nav class="glass rounded-2xl p-5 flex justify-between items-center">
+
+<a href="index.html" class="font-bold">
+OVOCEM
+</a>
+
+<div class="hidden md:flex gap-8 text-sm">
+
+<a href="historia.html">Historia</a>
+<a href="tecnologia.html">Tecnología</a>
+<a href="equipo.html">Equipo</a>
+<a href="contacto.html" class="text-green-400">Contacto</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="min-h-screen flex items-center justify-center text-center px-6">
+
+<div class="max-w-5xl">
+
+<p class="uppercase tracking-[8px] text-green-400 mb-8">
+
+CONTACTO
+
+</p>
+
+<h1 class="text-6xl md:text-8xl font-black leading-tight">
+
+Hablemos sobre un
+
+<span class="gradient">
+
+futuro sostenible
+
+</span>
+
+</h1>
+
+<p class="text-zinc-400 text-xl mt-10 max-w-3xl mx-auto">
+
+Estamos construyendo una nueva visión para los materiales de construcción. Nos encantaría escuchar tus ideas, propuestas o colaboraciones.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="max-w-7xl mx-auto px-6 py-24">
+
+<div class="grid lg:grid-cols-2 gap-12">
+
+<!-- FORMULARIO -->
+
+<div class="glass rounded-[40px] p-10 fade">
+
+<h2 class="text-4xl font-bold mb-8">
+
+Envíanos un mensaje
+
+</h2>
+
+<form>
+
+<div class="mb-5">
+
+<input
+type="text"
+placeholder="Nombre completo">
+
+</div>
+
+<div class="mb-5">
+
+<input
+type="email"
+placeholder="Correo electrónico">
+
+</div>
+
+<div class="mb-5">
+
+<input
+type="text"
+placeholder="Asunto">
+
+</div>
+
+<div class="mb-5">
+
+<textarea
+rows="6"
+placeholder="Escribe tu mensaje">
+</textarea>
+
+</div>
+
+<button
+type="submit"
+class="btn">
+
+Enviar Mensaje
+
+</button>
+
+</form>
+
+</div>
+
+<!-- DATOS -->
+
+<div class="space-y-6">
+
+<div class="glass card rounded-3xl p-8 fade">
+
+<h3 class="text-xl font-bold mb-4">
+
+📍 Dirección
+
+</h3>
+
+<p class="text-zinc-400">
+
+Instituto Tecnológico de Pochutla
+
+<br>
+
+S/N Colonia El Colorado
+
+<br>
+
+San Pedro Pochutla, Oaxaca
+
+</p>
+
+</div>
+
+<div class="glass card rounded-3xl p-8 fade">
+
+<h3 class="text-xl font-bold mb-4">
+
+📞 Teléfono
+
+</h3>
+
+<p class="text-zinc-400">
+
+958-104-30-78
+
+</p>
+
+</div>
+
+<div class="glass card rounded-3xl p-8 fade">
+
+<h3 class="text-xl font-bold mb-4">
+
+✉️ Correo
+
+</h3>
+
+<p class="text-zinc-400">
+
+OVOCEM@gmail.com
+
+</p>
+
+</div>
+
+<div class="glass card rounded-3xl p-8 fade">
+
+<h3 class="text-xl font-bold mb-4">
+
+🌐 Sitio Web
+
+</h3>
+
+<p class="text-zinc-400">
+
+www.ecomateriales.com
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTO -->
+
+<section class="max-w-7xl mx-auto px-6 py-32">
+
+<div class="glass rounded-[50px] p-16">
+
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+
+<div>
+
+<p class="uppercase tracking-[6px] text-green-400 mb-4">
+
+PRODUCTO DESTACADO
+
+</p>
+
+<h2 class="text-5xl font-bold mb-8">
+
+OVOCEM 25 KG
+
+</h2>
+
+<p class="text-zinc-400 text-lg leading-relaxed">
+
+Nuestro producto representa una propuesta innovadora para el aprovechamiento de residuos orgánicos dentro del sector de la construcción.
+
+Su formulación combina cemento convencional con cáscara de huevo procesada, promoviendo un enfoque más sostenible.
+
+</p>
+
+</div>
+
+<div>
+
+<ul class="space-y-5 text-lg">
+
+<li>✓ Mejor desempeño</li>
+
+<li>✓ Resistencias garantizadas</li>
+
+<li>✓ Aprovechamiento de residuos orgánicos</li>
+
+<li>✓ Compatible con procesos tradicionales</li>
+
+<li>✓ Innovación sustentable</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COLABORACIONES -->
+
+<section class="max-w-7xl mx-auto px-6 py-32">
+
+<h2 class="text-5xl font-bold text-center mb-20">
+
+¿Quieres colaborar con OVOCEM?
+
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="glass p-10 rounded-3xl text-center card">
+
+<h3 class="text-2xl font-bold mb-4">
+
+Empresas
+
+</h3>
+
+<p class="text-zinc-400">
+
+Alianzas estratégicas para impulsar materiales sustentables.
+
+</p>
+
+</div>
+
+<div class="glass p-10 rounded-3xl text-center card">
+
+<h3 class="text-2xl font-bold mb-4">
+
+Instituciones
+
+</h3>
+
+<p class="text-zinc-400">
+
+Proyectos académicos, investigación y desarrollo.
+
+</p>
+
+</div>
+
+<div class="glass p-10 rounded-3xl text-center card">
+
+<h3 class="text-2xl font-bold mb-4">
+
+Inversionistas
+
+</h3>
+
+<p class="text-zinc-400">
+
+Impulsar la futura comercialización de OVOCEM.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA FINAL -->
+
+<section class="py-40 text-center">
+
+<h2 class="text-6xl font-black max-w-4xl mx-auto">
+
+Construyamos juntos el futuro de la construcción sostenible.
+
+</h2>
+
+<p class="text-zinc-400 text-xl mt-8">
+
+OVOCEM • Innovación en cada mezcla.
+
+</p>
+
+<a
+href="mailto:OVOCEM@gmail.com"
+class="btn inline-block mt-10">
+
+Contactar Ahora
+
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/10 py-12">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div>
+
+<h3 class="font-bold">
+
+ECO MATERIALES OVOCEM S.A.S
+
+</h3>
+
+<p class="text-zinc-500 mt-4">
+
+Construyendo un futuro más sostenible.
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-zinc-500">
+
+Instituto Tecnológico de Pochutla
+
+</p>
+
+<p class="text-zinc-500 mt-2">
+
+San Pedro Pochutla, Oaxaca
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-zinc-500">
+
+958-104-30-78
+
+</p>
+
+<p class="text-zinc-500 mt-2">
+
+OVOCEM@gmail.com
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+const observer = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+});
+
+document.querySelectorAll('.fade').forEach(el=>{
+
+observer.observe(el);
+
+});
+
+</script>
+
+</body>
+
+</html>

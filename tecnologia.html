@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es" class="bg-black text-white antialiased selection:bg-emerald-500/30">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVOCEM | Arquitectura Molecular y Biotecnología Aplicada</title>
+    <meta name="description" content="Descubre la ciencia, el proceso de molienda micronizada y los valores fundamentales detrás de OVOCEM. Materiales circulares de alta ingeniería.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --apple-bg: #000000;
+            --apple-card: #09090B;
+            --ov-gold: #F5C400;
+            --ov-green: #10B981;
+            --spring-timing: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--apple-bg);
+            overflow-x: hidden;
+        }
+
+        /* Líneas de cuadrícula de fondo cinemáticas estilo laboratorio */
+        .tech-grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        }
+
+        /* Halo de iluminación ambiental fluido */
+        .bg-glow-radial {
+            background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, rgba(245, 196, 0, 0.01) 50%, transparent 100%);
+        }
+
+        /* Tarjetas Bento con microborde reflectivo */
+        .bento-card-premium {
+            background: linear-gradient(180deg, rgba(14, 14, 17, 0.8) 0%, rgba(9, 9, 11, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 38px;
+            transition: all 0.8s var(--spring-timing);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .bento-card-premium:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.01);
+        }
+
+        /* Máscaras de Texto Avanzadas */
+        .text-mask-white {
+            background: linear-gradient(180deg, #FFFFFF 20%, #A1A1AA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-mask-green {
+            background: linear-gradient(135deg, #A7F3D0 0%, #10B981 50%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ANIMACIONES ADVANCED SCROLL REVEAL */
+        .reveal-dynamic {
+            opacity: 0;
+            transform: translateY(50px) scale(0.97);
+            filter: blur(10px);
+            transition: opacity 1.2s var(--spring-timing),
+                        transform 1.2s var(--spring-timing),
+                        filter 1.2s var(--spring-timing);
+            will-change: transform, opacity, filter;
+        }
+
+        .reveal-dynamic.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px);
+        }
+
+        /* Animación inicial fluida del Hero */
+        .hero-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(8px);
+            animation: heroRelease 1.4s var(--spring-timing) forwards;
+        }
+
+        @keyframes heroRelease {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        /* Estilos específicos para el acordeón interactivo de especificaciones */
+        .spec-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s var(--spring-timing), opacity 0.5s var(--spring-timing), margin-top 0.3s ease;
+        }
+
+        .spec-item.active .spec-content {
+            max-height: 150px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body class="tech-grid-bg">
+
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-black/40 border-b border-white/[0.03]">
+        <div class="max-w-7xl mx-auto px-8 lg:px-12 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4 group">
+                <img src="LOGO.png" alt="OVOCEM Logo" class="h-10 w-auto transition-transform duration-700 group-hover:rotate-[360deg]">
+                <span class="font-bold text-base tracking-[0.3em] text-zinc-100">OVOCEM</span>
+            </a>
+            <div class="hidden md:flex items-center gap-12 text-sm font-medium text-zinc-400 tracking-wide">
+                <a href="index.html" class="hover:text-white transition-colors duration-300">Inicio</a>
+                <a href="historia.html" class="hover:text-white transition-colors duration-300">Historia</a>
+                <a href="tecnologia.html" class="text-white font-semibold transition-colors duration-300 border-b-2 border-[#F5C400] pb-1">Tecnología</a>
+                <a href="equipo.html" class="hover:text-white transition-colors duration-300">Equipo</a>
+                <a href="contacto.html" class="hover:text-white transition-colors duration-300">Contactó</a>
+            </div>
+            <a href="contacto.html" class="px-6 py-2.5 bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 rounded-full text-xs text-white tracking-wider uppercase font-semibold transition-all duration-300">
+                Fase Piloto
+            </a>
+        </div>
+    </header>
+
+    <main class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-32 text-center z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-glow-radial pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto flex flex-col items-center relative z-10">
+            
+            <div class="hero-fade-in inline-flex items-center gap-2 px-5 py-2 rounded-full bg-zinc-900/60 border border-zinc-800 text-xs font-bold tracking-[0.25em] text-[#10B981] uppercase mb-8" style="animation-delay: 0.1s;">
+                Ingeniería de Materiales Avanzada
+            </div>
+            
+            <h1 class="hero-fade-in text-[2.8rem] sm:text-[5.5rem] lg:text-[7.5rem] font-black tracking-tighter leading-[0.9] text-mask-white" style="animation-delay: 0.3s;">
+                La ciencia detrás de <br>
+                <span class="text-mask-green">la materia sostenible.</span>
+            </h1>
+            
+            <p class="hero-fade-in text-lg sm:text-xl lg:text-2xl text-zinc-400 mt-10 max-w-3xl font-light leading-relaxed px-4" style="animation-delay: 0.5s;">
+                Transformamos residuos biológicos en soluciones de alta ingeniería civil. Rediseñamos la estructura del cemento tradicional mediante optimización a nivel molecular.
+            </p>
+
+            <div class="hero-fade-in mt-12" style="animation-delay: 0.7s;">
+                <a href="#proceso" class="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-2 group">
+                    Explorar el proceso industrial 
+                    <span class="transform group-hover:translate-y-1 transition-transform duration-300">↓</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <section class="max-w-7xl mx-auto px-8 lg:px-12 py-32 relative z-10">
+    <div class="w-full reveal-dynamic">
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="w-full mb-20 lg:mb-24">
+            <span class="text-base font-semibold uppercase tracking-[0.25em] text-zinc-500 block mb-5">La Fórmula Disruptiva</span>
+            <h2 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] max-w-5xl">
+                Optimización atómica. <br>Menos huella, misma utilidad.
+            </h2>
+            <p class="text-zinc-300 mt-8 font-normal text-xl sm:text-2xl leading-relaxed max-w-4xl">
+                Sustituimos la matriz de clínker tradicional por Carbonato de Calcio Orgánico (CaCO<sub>3</sub>) obtenido mediante el procesamiento controlado de residuos biológicos de desecho masivo.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch w-full">
+            
+            <div class="p-12 bg-zinc-900/40 rounded-[36px] border border-white/[0.04] backdrop-blur-md flex flex-col justify-between min-h-[420px] transition-all duration-300 hover:border-white/[0.08]">
+                <div class="text-7xl lg:text-8xl font-bold text-zinc-100 tracking-tight mb-12">90%</div>
+                <div>
+                    <h4 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4">Matriz de Concreto</h4>
+                    <p class="text-zinc-300 text-base sm:text-lg font-normal leading-relaxed">Estructura base calibrada mecánicamente para garantizar adherencia y resistencia óptimas en obra.</p>
+                </div>
+            </div>
+            
+            <div class="p-12 bg-zinc-900/40 rounded-[36px] border border-white/[0.04] backdrop-blur-md flex flex-col justify-between min-h-[420px] transition-all duration-300 hover:border-white/[0.08]">
+                <div class="text-7xl lg:text-8xl font-bold text-[#F5C400] tracking-tight mb-12">10%</div>
+                <div>
+                    <h4 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F5C400] mb-4">Bio-Sustituto Orgánico</h4>
+                    <p class="text-zinc-300 text-base sm:text-lg font-normal leading-relaxed">Cáscara de huevo micro-procesada de alta pureza. Reducción directa de materia prima virgen extraída.</p>
+                </div>
+            </div>
+            
+            <div class="p-12 bg-zinc-900/40 rounded-[36px] border border-white/[0.04] backdrop-blur-md flex flex-col justify-between min-h-[420px] transition-all duration-300 hover:border-white/[0.08]">
+                <div class="text-7xl lg:text-8xl font-bold text-[#10B981] tracking-tight mb-12">100%</div>
+                <div>
+                    <h4 class="text-xl sm:text-2xl font-bold tracking-tight text-[#10B981] mb-4">Impacto Circular</h4>
+                    <p class="text-zinc-300 text-base sm:text-lg font-normal leading-relaxed">Desarrollado bajo metodología científica estricta en el Tec de Pochutla. Cero residuos al entorno.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="max-w-5xl mx-auto px-8 lg:px-12 py-24 text-center relative z-10">
+        <div class="reveal-dynamic">
+            <p class="text-xs font-bold uppercase tracking-[0.4em] text-[#F5C400] mb-8">Fundamento Químico</p>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                ¿Por qué cáscara de huevo?
+            </h2>
+            <p class="text-zinc-400 text-lg sm:text-xl lg:text-2xl font-light leading-relaxed mt-8 max-w-4xl mx-auto text-justify sm:text-center">
+                La corteza avícola no es un residuo ordinario; es un contenedor de <span class="text-white font-normal">Carbonato de Calcio (CaCO<sub>3</sub>)</span> puro con una porosidad biológica natural. Al someter este material a ciclos térmicos y molienda de alta energía, desbloqueamos su reactividad. No actúa como un simple relleno inerte, sino como un agente de nucleación que optimiza el crecimiento de los cristales de silicato de calcio hidratado, elevando la densidad estructural de la mezcla.
+            </p>
+        </div>
+    </section>
+
+    <section id="proceso" class="max-w-7xl mx-auto px-8 lg:px-12 py-32 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 reveal-dynamic">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.4em] text-[#10B981] mb-4">Línea de Manufactura Automatizada</p>
+                <h2 class="text-4xl sm:text-6xl font-black tracking-tight text-zinc-100">Proceso de producción.</h2>
+            </div>
+            <p class="text-zinc-500 text-sm max-w-xs font-light mt-4 md:mt-0">De residuo agroindustrial a material de construcción homologado.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-8">
+            <div class="bento-card-premium p-10 md:col-span-4 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-white/[0.01] group-hover:text-white/[0.03] transition-colors duration-700 font-mono select-none">01</div>
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 uppercase">Fase 01 / Suministro</span>
+                    <span class="px-3 py-1 text-[10px] font-bold bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 tracking-wider">LOGÍSTICA REVERSA</span>
+                </div>
+                <div class="max-w-xl relative z-10">
+                    <h3 class="text-3xl font-bold text-white mb-3">Recolección masiva</h3>
+                    <p class="text-zinc-400 font-light text-base sm:text-lg leading-relaxed">
+                        Desarrollo de canales de recolección sistemática de subproductos orgánicos directamente de nodos industriales, evitando su descomposición biológica en vertederos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-10 md:col-span-2 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-white/[0.01] group-hover:text-white/[0.03] transition-colors duration-700 font-mono select-none">02</div>
+                <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 uppercase">Fase 02 / Tratamiento</span>
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">Limpieza Térmica</h3>
+                    <p class="text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
+                        Eliminación de agentes patógenos y membranas orgánicas mediante reactores controlados para aislar el mineral puro.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-10 md:col-span-2 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-white/[0.01] group-hover:text-white/[0.03] transition-colors duration-700 font-mono select-none">03</div>
+                <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 uppercase">Fase 03 / Reducción</span>
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">Trituración Mecánica</h3>
+                    <p class="text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
+                        Fragmentación mecánica de las cortezas limpias, homogeneizando el tamaño volumétrico para el proceso de refinamiento fino.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-10 md:col-span-4 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-emerald-500/[0.01] group-hover:text-emerald-500/[0.03] transition-colors duration-700 font-mono select-none">04</div>
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-mono font-bold tracking-widest text-emerald-500/50 uppercase">Fase 04 / Micro-Ingeniería</span>
+                    <span class="px-3 py-1 text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[#10B981] tracking-wider">HITO CRÍTICO</span>
+                </div>
+                <div class="max-w-xl relative z-10">
+                    <h3 class="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent mb-3">Molienda Micronizada</h3>
+                    <p class="text-zinc-400 font-light text-base sm:text-lg leading-relaxed">
+                        Procesamiento de alta energía para reducir el mineral a un polvo extrafino. El control preciso de la partícula incrementa el área superficial específica, maximizando su reactividad química en el fraguado.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-10 md:col-span-3 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-white/[0.01] group-hover:text-white/[0.03] transition-colors duration-700 font-mono select-none">05</div>
+                <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 uppercase">Fase 05 / Integration</span>
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">Dosificación Automatizada</h3>
+                    <p class="text-zinc-400 font-light text-base leading-relaxed">
+                        Inyección neumática y combinación exacta bajo celdas de carga digitales para asegurar que la proporción 90/10 sea idéntica en cada partícula.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-10 md:col-span-3 flex flex-col justify-between min-h-[340px] group reveal-dynamic">
+                <div class="absolute -right-4 -bottom-10 text-[12rem] font-black text-white/[0.01] group-hover:text-white/[0.03] transition-colors duration-700 font-mono select-none">06</div>
+                <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 uppercase">Fase 06 / Confinamiento</span>
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">Empaque de Grado Industrial</h3>
+                    <p class="text-zinc-400 font-light text-base leading-relaxed">
+                        Envasado automático en sacos de alta resistencia con protección de barra antihumedad para conservar intactas las propiedades mecánicas del material.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-8 lg:px-12 py-36 relative z-10 border-t border-zinc-900/80">
+        <div class="max-w-4xl mb-28 reveal-dynamic">
+            <span class="text-xs font-bold uppercase tracking-[0.4em] text-zinc-500 block mb-6">Filosofía Corporativa</span>
+            <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-zinc-100 leading-[0.95]">
+                Valores que definen <br>
+                <span class="text-zinc-500">nuestro estándar.</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="bento-card-premium p-12 sm:p-16 flex flex-col justify-between min-h-[500px] group reveal-dynamic">
+                <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/0 to-emerald-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 group-hover:text-emerald-400 transition-colors duration-500 uppercase">01 / Impacto Planetario</span>
+                    <div class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.6)]"></div>
+                </div>
+                <div class="mt-24 relative z-10">
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-200 group-hover:text-white mb-6 transition-colors duration-500 leading-tight">
+                        Sustentabilidad <br>
+                        <span class="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent opacity-90">sin concesiones.</span>
+                    </h3>
+                    <p class="text-zinc-400 text-base sm:text-lg font-light leading-relaxed max-w-xl group-hover:text-zinc-300 transition-colors duration-500">
+                        No diseñamos paliativos ecológicos superficiales. Reducimos directamente el factor de emisión global integrando matrices orgánicas regenerativas, demostrando que la alta ingeniería civil y la preservación biológica pueden coexistir en perfecto equilibrio estructural.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-12 sm:p-16 flex flex-col justify-between min-h-[500px] group reveal-dynamic">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#F5C400]/0 to-[#F5C400]/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 group-hover:text-[#F5C400] transition-colors duration-500 uppercase">02 / Preservación Geológica</span>
+                    <div class="w-3 h-3 rounded-full bg-[#F5C400] shadow-[0_0_15px_rgba(245,196,0,0.6)]"></div>
+                </div>
+                <div class="mt-24 relative z-10">
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-200 group-hover:text-white mb-6 transition-colors duration-500 leading-tight">
+                        Mitigación <br>
+                        <span class="bg-gradient-to-r from-[#FFF1B3] to-[#F5C400] bg-clip-text text-transparent opacity-90">de origen.</span>
+                    </h3>
+                    <p class="text-zinc-400 text-base sm:text-lg font-light leading-relaxed max-w-xl group-hover:text-zinc-300 transition-colors duration-500">
+                        Atacamos la raíz del problema de la construcción masiva. Al sustituir la dependencia de calizas vírgenes extraídas de canteras protegidas, detenemos la devastación de los ecosistemas locales y transformamos un pasivo ambiental en un activo de infraestructura de alta gama.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-12 sm:p-16 flex flex-col justify-between min-h-[500px] group reveal-dynamic">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 group-hover:text-blue-400 transition-colors duration-500 uppercase">03 / Experiencia Operativa</span>
+                    <div class="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
+                </div>
+                <div class="mt-24 relative z-10">
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-200 group-hover:text-white mb-6 transition-colors duration-500 leading-tight">
+                        Fricción cero <br>
+                        <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent opacity-90">en la obra.</span>
+                    </h3>
+                    <p class="text-zinc-400 text-base sm:text-lg font-light leading-relaxed max-w-xl group-hover:text-zinc-300 transition-colors duration-500">
+                        La verdadera innovación tecnológica debe ser intuitiva. OVOCEM se integra con absoluta transparencia en los sistemas logísticos, maquinarias y flujos de mezclado actuales de las constructoras. No requiere procesos complejos de adaptación; funciona desde el primer día.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bento-card-premium p-12 sm:p-16 flex flex-col justify-between min-h-[500px] group reveal-dynamic">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-purple-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <span class="text-xs font-mono font-bold tracking-widest text-zinc-600 group-hover:text-purple-400 transition-colors duration-500 uppercase">04 / Evidencia de Laboratorio</span>
+                    <div class="w-3 h-3 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.6)]"></div>
+                </div>
+                <div class="mt-24 relative z-10">
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-200 group-hover:text-white mb-6 transition-colors duration-500 leading-tight">
+                        Rigor e innovación <br>
+                        <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent opacity-90">comprobada.</span>
+                    </h3>
+                    <p class="text-zinc-400 text-base sm:text-lg font-light leading-relaxed max-w-xl group-hover:text-zinc-300 transition-colors duration-500">
+                        No nos respaldamos en discursos intangibles, sino en curvas de resistencia física validadas. Cada lote de material se somete a metodologías estrictas de estrés mecánico y durabilidad, garantizando que el futuro de la arquitectura sea seguro, predecible y duradero.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-8 lg:px-12 py-24 relative z-10">
+        <div class="mb-12 reveal-dynamic">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-zinc-500 block mb-3">Métrica Avanzada</span>
+            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight">Especificaciones de Producto</h2>
+        </div>
+
+        <div class="bento-card-premium p-8 sm:p-12 lg:p-16 reveal-dynamic" style="background: #09090B; border-color: rgba(255,255,255,0.04);">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <div class="lg:col-span-7 flex flex-col justify-center gap-4">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">Especificaciones,<br class="hidden sm:block"> a detalle.</h3>
+                    
+                    <div class="spec-item bg-[#121214] border border-white/[0.02] rounded-2xl px-6 py-5 cursor-pointer transition-all duration-300 hover:border-white/10" onclick="toggleSpec(this)">
+                        <div class="flex items-center gap-4 text-zinc-200 font-medium text-base">
+                            <span class="spec-icon text-zinc-500 font-mono text-xl transition-transform duration-300">+</span>
+                            <span>Denominación Comercial</span>
+                        </div>
+                        <div class="spec-content text-zinc-400 font-light text-sm sm:text-base leading-relaxed pl-8">
+                            OVOCEM
+                        </div>
+                    </div>
+
+                    <div class="spec-item bg-[#121214] border border-white/[0.02] rounded-2xl px-6 py-5 cursor-pointer transition-all duration-300 hover:border-white/10" onclick="toggleSpec(this)">
+                        <div class="flex items-center gap-4 text-zinc-200 font-medium text-base">
+                            <span class="spec-icon text-zinc-500 font-mono text-xl transition-transform duration-300">+</span>
+                            <span>Formato de Distribución</span>
+                        </div>
+                        <div class="spec-content text-zinc-400 font-light text-sm sm:text-base leading-relaxed pl-8">
+                            Saco técnico multicapa de 25 kg con revestimiento hermético protector de grado industrial contra la humedad.
+                        </div>
+                    </div>
+
+                    <div class="spec-item bg-[#121214] border border-white/[0.02] rounded-2xl px-6 py-5 cursor-pointer transition-all duration-300 hover:border-white/10" onclick="toggleSpec(this)">
+                        <div class="flex items-center gap-4 text-zinc-200 font-medium text-base">
+                            <span class="spec-icon text-zinc-500 font-mono text-xl transition-transform duration-300">+</span>
+                            <span>Desempeño Mecánico</span>
+                        </div>
+                        <div class="spec-content text-zinc-400 font-light text-sm sm:text-base leading-relaxed pl-8">
+                            Evolución de fraguado homóloga a estándares estructurales de alta resistencia física. Cumplimiento absoluto de estabilidad volumétrica bajo ensayos de carga rigurosos.
+                        </div>
+                    </div>
+
+                    <div class="spec-item active bg-[#121214] border border-white/[0.02] rounded-2xl px-6 py-5 cursor-pointer transition-all duration-300 hover:border-white/10" onclick="toggleSpec(this)">
+                        <div class="flex items-center gap-4 text-zinc-200 font-medium text-base">
+                            <span class="spec-icon text-zinc-500 font-mono text-xl transition-transform duration-300">-</span>
+                            <span class="text-white font-semibold">Ventaja Ecológica Activa</span>
+                        </div>
+                        <div class="spec-content text-zinc-400 font-light text-sm sm:text-base leading-relaxed pl-8">
+                            Reducción del pasivo de carbono por tonelada métrica mediante el aprovechamiento de carbonatos avícolas recirculados. Menos minería de caliza virgen.
+                        </div>
+                    </div>
+
+                    <div class="spec-item bg-[#121214] border border-white/[0.02] rounded-2xl px-6 py-5 cursor-pointer transition-all duration-300 hover:border-white/10" onclick="toggleSpec(this)">
+                        <div class="flex items-center gap-4 text-zinc-200 font-medium text-base">
+                            <span class="spec-icon text-zinc-500 font-mono text-xl transition-transform duration-300">+</span>
+                            <span>Trabajabilidad en Mezcla</span>
+                        </div>
+                        <div class="spec-content text-zinc-400 font-light text-sm sm:text-base leading-relaxed pl-8">
+                            Demanda de agua y fluidez idénticas a los parámetros de diseño ordinarios. Cero requerimiento de aditivos aglutinantes adicionales en la olla de mezclado.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col justify-between relative">
+                    <div class="w-full h-full min-h-[500px] lg:min-h-[580px] bg-[#0E0E11]/80 border border-white/[0.02] rounded-3xl flex justify-center items-center shadow-inner relative overflow-hidden group/render p-0">
+                        
+                        <div class="absolute top-5 right-5 flex gap-2.5 text-zinc-500 text-xs font-mono z-20 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+                            <span class="hover:text-white cursor-pointer transition-colors">✕</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">⤢</span>
+                        </div>
+                        
+                        <img src="PRODUCTO.png" 
+                             alt="OVOCEM 25kg Saco" 
+                             class="h-full w-full object-contain scale-110 drop-shadow-[0_35px_60px_rgba(0,0,0,0.95)] transform transition-transform duration-700 group-hover/render:scale-[1.18] relative z-10 py-6">
+
+                    </div>
+                    
+                    <div class="w-2/3 h-1 bg-[#F5C400] rounded-full mt-6 mx-auto shadow-[0_0_15px_rgba(245,196,0,0.3)]"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-56 text-center relative z-10 border-t border-zinc-900/80">
+        <div class="max-w-4xl mx-auto px-8 lg:px-12 reveal-dynamic">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#F5C400]">Desarrollo Abierto</span>
+            <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black text-zinc-100 tracking-tighter leading-tight mt-6">
+                Materiales que construyen el cambio.
+            </h2>
+            <p class="text-zinc-400 text-lg sm:text-xl lg:text-2xl font-light mt-8 mb-16 max-w-2xl mx-auto">
+                Conoce al equipo de investigación e ingeniería detrás de este hito biotecnológico nacional.
+            </p>
+            <div>
+                <a href="equipo.html" class="inline-block px-12 py-5 bg-white text-black font-semibold rounded-full text-base hover:bg-zinc-200 hover:scale-[1.03] transition-all duration-500 shadow-2xl">
+                    Conocer al Equipo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-zinc-900/80 py-20 bg-black z-10 relative text-sm text-zinc-500">
+        <div class="max-w-7xl mx-auto px-8 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-10 mb-20">
+                <div class="md:col-span-2">
+                    <h3 class="font-bold text-base tracking-widest text-zinc-200">OVOCEM S.A.S</h3>
+                    <p class="mt-6 max-w-sm leading-relaxed font-light text-zinc-500 text-base">
+                        Empresa de base biotecnológica dedicada al desarrollo de ecocementos y soluciones de infraestructura circular con denominación de origen en Oaxaca, México.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-zinc-400 uppercase tracking-widest text-xs mb-6">Centro de Desarrollo</h4>
+                    <p class="font-light text-base text-zinc-500">Instituto Tecnológico de Pochutla</p>
+                    <p class="mt-2 font-light text-zinc-600 text-sm">San Pedro Pochutla, Oaxaca</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-zinc-400 uppercase tracking-widest text-xs mb-6">Relaciones Estratégicas</h4>
+                    <p class="font-light text-base text-zinc-500">Tel: 958-104-30-78</p>
+                    <a href="mailto:OVOCEM@gmail.com" class="block mt-2 font-light text-zinc-400 hover:text-[#F5C400] text-base transition-colors">OVOCEM@gmail.com</a>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-zinc-950 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-zinc-600">
+                <p>© 2026 OVOCEM. Todos los derechos reservados.</p>
+                <div class="flex gap-8 font-light text-xs">
+                    <span class="hover:text-zinc-400 cursor-pointer transition-colors">Patente en Trámite (IMPI)</span>
+                    <span class="hover:text-zinc-400 cursor-pointer transition-colors">Protocolo INOVATEC</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSpec(element) {
+            if (element.classList.contains('active')) return;
+
+            document.querySelectorAll('.spec-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.spec-icon').textContent = '+';
+                item.querySelector('.flex span:nth-child(2)').classList.remove('text-white', 'font-semibold');
+            });
+
+            element.classList.add('active');
+            element.querySelector('.spec-icon').textContent = '-';
+            element.querySelector('.flex span:nth-child(2)').classList.add('text-white', 'font-semibold');
+        }
+
+        const dynamicElements = document.querySelectorAll('.reveal-dynamic');
+        const activeScrollReveal = () => {
+            const triggerBottom = (window.innerHeight / 5) * 4.4;
+
+            dynamicElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', activeScrollReveal);
+        window.addEventListener('load', activeScrollReveal);
+    </script>
+
+</body>
+</html>
